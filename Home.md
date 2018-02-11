@@ -1,6 +1,6 @@
 Welcome to the Portalizer wiki!
 
-### Topics:
+### User-Manual:
 
 * [[Configurator]]
 * [[Configurator Variables]]
