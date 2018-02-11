@@ -1,5 +1,11 @@
 ## Quick Description:
+
 Configurator handles **_Config.dat_** files that set the portalize profile settings for the launcher.
+
+***
+
+## Variables:
+
 * [AppDir](#appdir--appdir64)
 * [AppDir64](#appdir--appdir64)
 * [AppPath](#apppath--apppath64)
