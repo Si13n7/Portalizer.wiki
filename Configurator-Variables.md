@@ -37,7 +37,7 @@ The directory name of the portable application.
 %CurDir%\App\Name
 ```
 
-It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the application directory name.
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-not-always-available) **`%CurDir%`** to define the application directory name.
 
 ***
 
@@ -56,7 +56,7 @@ The full path to the portable application executable.
 %CurDir%\App\Name\file.exe
 ```
 
-It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the application path.
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-not-always-available) **`%CurDir%`** to define the application path.
 
 ***
 
@@ -423,7 +423,7 @@ The settings directory name of the portable application.
 %CurDir%\Data
 ```
 
-It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the settings directory name.
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-not-always-available) **`%CurDir%`** to define the settings directory name.
 
 ***
 
