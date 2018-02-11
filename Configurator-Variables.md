@@ -3,6 +3,7 @@
 * [AppDir](#appdir)
 * [AppPath](#apppath)
 * [AppWaitFull](#appwaitfull)
+* [DefIni](#defini)
 * [DefReg](#defreg)
 * [DefSettingsDir](#defsettingsdir)
 * [DirMap](#dirmap)
