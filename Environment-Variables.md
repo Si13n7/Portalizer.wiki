@@ -50,8 +50,8 @@ There are many different environment variables that can be used in **_Configurat
 | `%CommonTemplates%` | C:\ProgramData\Microsoft\Windows\Templates |
 | `%CommonVideos%` | C:\Users\Public\Videos |
 | `%Cookies%` | C:\Users\USERNAME\AppData\Local\Microsoft\Windows\INetCookies |
-| `%CurDir%` | Full directory name of the current running executable. |
-| `%CurrentDir%` | Full directory name of the current running executable. |
+| `%CurDir%` | Full directory name of the currently executing file. |
+| `%CurrentDir%` | Full directory name of the currently executing file. |
 | `%Desktop%` | C:\Users\USERNAME\Desktop |
 | `%DesktopDirectory%` | C:\Users\USERNAME\Desktop |
 | `%Favorites%` | C:\Users\USERNAME\Favorites |
@@ -60,9 +60,9 @@ There are many different environment variables that can be used in **_Configurat
 | `%InternetCache%` | C:\Users\USERNAME\AppData\Local\Microsoft\Windows\INetCache |
 | `%LocalApplicationData%` | C:\Users\USERNAME\AppData\Local |
 | `%MyDocuments%` | C:\Users\USERNAME\Documents |
-| `%MyMusic%` | C:\Users\USERNAME\OneDrive\Musik |
-| `%MyPictures%` | C:\Users\USERNAME\OneDrive\Bilder |
-| `%MyVideos%` | C:\Users\USERNAME\OneDrive\Videos |
+| `%MyMusic%` | C:\Users\USERNAME\Musik |
+| `%MyPictures%` | C:\Users\USERNAME\Bilder |
+| `%MyVideos%` | C:\Users\USERNAME\Videos |
 | `%NetworkShortcuts%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Network Shortcuts |
 | `%Personal%` | C:\Users\USERNAME\Documents |
 | `%PrinterShortcuts%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Printer Shortcuts |
@@ -70,11 +70,11 @@ There are many different environment variables that can be used in **_Configurat
 | `%ProgramFilesX86%` | C:\Program Files (x86) |
 | `%Programs%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Start Menu\Programs |
 | `%Recent%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Recent |
-| `%Resources%` | C:\Windows\resources |
+| `%Resources%` | C:\Windows\Resources |
 | `%SendTo%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\SendTo |
 | `%StartMenu%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Start Menu |
 | `%Startup%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup |
-| `%System%` | C:\Windows\system32 |
+| `%System%` | C:\Windows\System32 |
 | `%SystemX86%` | C:\Windows\SysWOW64 |
 | `%Templates%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Templates |
 | `%Windows%` | C:\Windows |
