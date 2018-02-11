@@ -1,5 +1,3 @@
-# Environment Variables
-
 ## Quick Description:
 There are many different environment variables that can be used in **_Configurator.exe_**.
 
