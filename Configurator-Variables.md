@@ -1,5 +1,3 @@
-## [Configurator](https://github.com/Si13n7/Portalizer/wiki/Configurator) Variables:
-
 * [AppDir](#appdir--appdir64)
 * [AppDir64](#appdir--appdir64)
 * [AppPath](#apppath--apppath64)
