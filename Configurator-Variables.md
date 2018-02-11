@@ -1,10 +1,4 @@
-## Quick Description:
-
-Configurator handles **_Config.dat_** files that set the portalize profile settings for the launcher.
-
-***
-
-## Variables:
+## [Configurator](https://github.com/Si13n7/Portalizer/wiki/Configurator) Variables:
 
 * [AppDir](#appdir--appdir64)
 * [AppDir64](#appdir--appdir64)
