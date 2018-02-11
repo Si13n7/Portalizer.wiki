@@ -47,8 +47,8 @@
 
 The directory name of the portable application.
 
-* `AppDir` is used for the 32-bit Launcher/Updater
-* `AppDir64` is used for the 64-bit Launcher/Updater
+* `AppDir` is used for 32-bit
+* `AppDir64` is used for 64-bit
 
 It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the application directory name.
 
@@ -65,8 +65,8 @@ It's recommended to use the [internal environment variable](https://github.com/S
 
 The full path to the portable application executable.
 
-* `AppPath` is used for the 32-bit Launcher/Updater
-* `AppPath64` is used for the 64-bit Launcher/Updater
+* `AppPath` is used for 32-bit
+* `AppPath64` is used for 64-bit
 
 It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the application path.
 
@@ -129,6 +129,10 @@ FileTypes=ini,txt
 ### DefReg, DefReg32 & DefReg64
 
 The default registry settings of the portable application.
+
+* `DefReg` is used for 32-bit and 64-bit
+* `DefReg32 ` is used for 32-bit
+* `DefReg64` is used for 64-bit
 
 **Available Format Variables:**
 
