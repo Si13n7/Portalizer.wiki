@@ -111,8 +111,8 @@ The default launcher settings.
 HideInTaskBar=False
 
 ; Set start arguments that are used when the portable application
-; creates a new instance. Options: https://is.gd/VI6Sd6; Please
-; note that "{0}" is required to allow command-line arguments.
+; creates a new instance. Please note that "{0}" is required to
+; allow command-line arguments.
 StartArguments={0}
 
 ; Sets the window state of TeamSpeak. Options: ShowMinimized,
@@ -166,6 +166,6 @@ Please note that [global environment variables](https://github.com/Si13n7/Portal
 "Var2"=dword:00000001
 "Var3"=dword:00000002
 "Var4"="Hello World!"
-"Var5"="{0}\\Output"
+"Var5"="{2}\\Output"
 "Var6"="{7}"
 ```
