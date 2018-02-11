@@ -11,7 +11,6 @@ There are many different environment variables that can be used in **_Configurat
 | :--- | :--- |
 | `%AllUsersProfile%` | C:\ProgramData |
 | `%AppData%` | C:\Users\USERNAME\AppData\Roaming |
-| `%CommonProgramFiles%` | C:\Program Files (x86)\Common Files |
 | `%CommonProgramFiles%` | C:\Program Files\Common Files |
 | `%CommonProgramFiles(x86)%` | C:\Program Files (x86)\Common Files |
 | `%CommonProgramW6432%` | C:\Program Files\Common Files |
@@ -19,7 +18,6 @@ There are many different environment variables that can be used in **_Configurat
 | `%LocalAppData%` | C:\Users\USERNAME\AppData\Local |
 | `%OneDrive%` | C:\Users\USERNAME\OneDrive |
 | `%ProgramData%` | C:\ProgramData |
-| `%ProgramFiles%` | C:\Program Files (x86) |
 | `%ProgramFiles%` | C:\Program Files |
 | `%ProgramFiles(x86)%` | C:\Program Files (x86) |
 | `%ProgramW6432%` | C:\Program Files |
