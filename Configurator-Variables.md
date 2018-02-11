@@ -82,14 +82,14 @@ It's recommended to use the [internal environment variable](https://github.com/S
 
 |  | Value |
 | --- | --- |
-| **Launcher** | `%CurDir%\App\Name\name.exe` |
-| **Updater** | `%CurDir%\Name\name.exe` |
+| **Launcher** | `%CurDir%\App\Name\file.exe` |
+| **Updater** | `%CurDir%\Name\file.exe` |
 
 ***
 
 ### AppWaitFull
 
-Determines how to wait for running processes. The launcher waits for all running processes through the portable applications before starting the cleanup routines. To detect the associated processes, some checks are required where the launcher searches for all executables in the [AppDir](#appdir--appdir64) directory and compares all files with the list of running processes. The `AppWaitFull` variable determines how files and processes are compared.
+Determines how to wait for running processes. The launcher waits for all running processes through the portable applications before starting the cleanup routines. To detect the associated processes, some checks are required where the launcher searches for all executables in the [AppDir](#appdir--appdir64) directory and compares all files with the list of running processes. The `AppWaitFull` variable determines how executables and processes are compared.
 
 * `True` to compare full file paths
 * `False` to compare only filenames **_(Default)_**
