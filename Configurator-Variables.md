@@ -1,87 +1,70 @@
-* [AppDir](#appdir--appdir64)
-* [AppDir64](#appdir--appdir64)
-* [AppPath](#apppath--apppath64)
-* [AppPath64](#apppath--apppath64)
+### Variables:
+
+* [AppDir](#appdir)
+* [AppPath](#apppath)
 * [AppWaitFull](#appwaitfull)
-* [DefReg](#defreg-defreg32--defreg64)
-* [DefReg32](#defreg-defreg32--defreg64)
-* [DefReg64](#defreg-defreg32--defreg64)
-* [[DefSettingsDir]]
-* [[DirMap]]
-* [[DirMap32]]
-* [[DirMap64]]
-* [[DirMapApp]]
-* [[DirMapApp32]]
-* [[DirMapApp64]]
-* [[ExternAttributes]]
-* [[FileMap]]
-* [[FileMap32]]
-* [[FileMap64]]
-* [[FileMapSimple]]
-* [[FileSecureMap]]
-* [[FileSecureMap32]]
-* [[FileSecureMap64]]
-* [[ForceReg]]
-* [[ForceReg32]]
-* [[ForceReg64]]
-* [[IgnoredProcesses]]
-* [[RegKeys]]
-* [[RegKeys32]]
-* [[RegKeys64]]
-* [[RmDirs]]
-* [[RmDirs32]]
-* [[RmDirs64]]
-* [[RmReg]]
-* [[RmReg32]]
-* [[RmReg64]]
-* [[RmRegKeys]]
-* [[RmRegKeys32]]
-* [[RmRegKeys64]]
-* [[SettingsDir]]
-* [[UpdaterPath]]
-* [[UpdaterPath64]]
+* [DefReg](#defreg)
+* [DefSettingsDir](#defsettingsdir)
+* [DirMap](#dirmap)
+* [DirMapApp](#dirmapapp)
+* [ExternAttributes](#externattributes)
+* [FileMap](#filemap)
+* [FileMapSimple](#filemapsimple)
+* [FileSecureMap](#filesecuremap)
+* [ForceReg](#forcereg)
+* [IgnoredProcesses](#ignoredprocesses)
+* [RegKeys](#regkeys)
+* [RmDirs](#rmdirs)
+* [RmReg](#rmreg)
+* [RmRegKeys](#rmregkeys)
+* [SettingsDir](#settingsdir)
+* [UpdaterPath](#updaterpath)
 
 ***
 
-### AppDir & AppDir64
+### AppDir
 
 The directory name of the portable application.
+
+**Variables:**
 
 * `AppDir` is used for 32-bit
 * `AppDir64` is used for 64-bit
 
+**Usage:**
+
+```php
+%CurDir%\App\Name
+```
+
 It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the application directory name.
-
-**Examples:**
-
-|  | Value |
-| --- | --- |
-| **Launcher** | `%CurDir%\App\Name` |
-| **Updater** | `%CurDir%\Name` |
 
 ***
 
-### AppPath & AppPath64
+### AppPath
 
 The full path to the portable application executable.
+
+**Variables:**
 
 * `AppPath` is used for 32-bit
 * `AppPath64` is used for 64-bit
 
+**Usage:**
+
+```php
+%CurDir%\App\Name\file.exe
+```
+
 It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the application path.
-
-**Examples:**
-
-|  | Value |
-| --- | --- |
-| **Launcher** | `%CurDir%\App\Name\file.exe` |
-| **Updater** | `%CurDir%\Name\file.exe` |
 
 ***
 
 ### AppWaitFull
 
 Determines how to wait for running processes. The launcher waits for all running processes through the portable applications before starting the cleanup routines. To detect the associated processes, some checks are required where the launcher searches for all executables in the [AppDir](#appdir--appdir64) directory and compares all files with the list of running processes. The `AppWaitFull` variable determines how executables and processes are compared.
+
+**Usage:**
 
 * `True` to compare full file paths
 * `False` to compare only filenames **_(Default)_**
@@ -94,6 +77,7 @@ Determines how to wait for running processes. The launcher waits for all running
 The default launcher settings.
 
 **Example:**
+
 ```ini
 ; INI file format:
 ; https://en.wikipedia.org/wiki/INI_file
@@ -126,9 +110,11 @@ FileTypes=ini,txt
 
 ***
 
-### DefReg, DefReg32 & DefReg64
+### DefReg
 
 The default registry settings of the portable application.
+
+**Variables:**
 
 * `DefReg` is used for 32-bit and 64-bit
 * `DefReg32 ` is used for 32-bit
@@ -153,11 +139,12 @@ The default registry settings of the portable application.
 
 _(`%CurDir%` represents the current directory name)_
 
-Please note that [global environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#global-environment-variables-recommended-for-all-path-settings) are supported as well.
+Please note that [global environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#global-environment-variables-recommended-for-all-path-settings) are supported.
 
 **Example:**
+
 ```ini
-[HKEY_CURRENT_USER\Software\AppName]
+[HKEY_CURRENT_USER\Software\ExampleKey]
 "Var1"=dword:00000000
 "Var2"=dword:00000001
 "Var3"=dword:00000002
@@ -165,3 +152,294 @@ Please note that [global environment variables](https://github.com/Si13n7/Portal
 "Var5"="{2}\\Output"
 "Var6"="{7}"
 ```
+
+***
+
+### DefSettingsDir
+
+The directory name that contains the default settings for the portable application.
+
+**Recommended:** `%CurDir%\App\_DefSettings`
+
+For more information see: [SettingsDir](#settingsdir)
+
+***
+
+### DirMap
+
+The directories to be redirected to `%CurDir%\Data\Environment`.
+
+It's recommended to use `DirMap` for caches, profiles, and program settings.
+
+**Variables:**
+
+* `DirMap` is used for 32-bit and 64-bit
+* `DirMap32` is used for 32-bit
+* `DirMap64` is used for 64-bit
+
+**Usage:**
+```php
+%AppData%\ExampleDir
+%LocalAppData%\ExampleDir
+%ProgramData%\ExampleDir
+```
+
+Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
+
+***
+
+### DirMapApp
+
+The directories to be redirected to `%CurDir%\App\_Environment`.
+
+It's recommended to use `DirMapApp` for driver, services, and something like that.
+
+**Variables:**
+
+* `DirMapApp` is used for 32-bit and 64-bit
+* `DirMapApp32` is used for 32-bit
+* `DirMapApp64` is used for 64-bit
+
+**Usage:**
+```php
+%CommonProgramFiles%\ExampleDir
+%System%\ExampleDir
+```
+
+Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
+
+***
+
+### ExternAttributes
+
+This option is used to enable external variables.
+
+**Usage:**
+
+* `True` to allow all variables _(**NOT** recommended)_
+* `VarName` to allow specified variables; multiple variables are separated by commas
+
+All specified variables can be loaded from an external file located under `%CurDir%\App\_Attributes\VarName`.
+
+***
+
+### FileMap
+
+The files to be redirected to `%CurDir%\App\_Environment`.
+
+It's recommended to use `FileMap` for caches, profiles, and program settings.
+
+It's not necessary to redirect files that are in a redirected directory by [DirMap](#dirmap) or [DirMapApp](#dirmapapp).
+
+**Variables:**
+
+* `FileMap` is used for 32-bit and 64-bit
+* `FileMap32` is used for 32-bit
+* `FileMap64` is used for 64-bit
+
+**Usage:**
+```php
+%AppData%\ExampleFile.cfg
+%LocalAppData%\ExampleFile.ini
+```
+
+Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
+
+***
+
+### FileMapSimple
+
+Determines how files are redirected.
+
+**Usage:**
+
+* `True` for copying & pasting
+* `False` for creating dynamic links **(Default)**
+
+***
+
+### FileSecureMap
+
+Advanced option to redirect files using the command-line Copy function for the highest available compatibility, which is very important for system files.
+
+**Variables:**
+
+* `FileSecureMap` is used for 32-bit and 64-bit
+* `FileSecureMap32` is used for 32-bit
+* `FileSecureMap64` is used for 64-bit
+
+**Usage:**
+```php
+%CurDir%\App\_Environment\System\ExampleFile.dll > %WinDir%\System32\ExampleFile.dll
+%CurDir%\App\_Environment\SystemX86\ExampleFile.dll > %WinDir%\SysWOW64\ExampleFile.dll
+```
+
+Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
+
+***
+
+### ForceReg
+
+The registry settings to enforce for the portable application.
+
+**Variables:**
+
+* `ForceReg` is used for 32-bit and 64-bit
+* `ForceReg32` is used for 32-bit
+* `ForceReg64` is used for 64-bit
+
+Please note that [global environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#global-environment-variables-recommended-for-all-path-settings), and all format variables listed for [DefReg](#defreg) are supported.
+
+**Example (INI file format):**
+
+```ini
+; INI file format:
+; https://en.wikipedia.org/wiki/INI_file
+; Each INI entry requires a unique section name
+[Example001]
+
+; The key path in which the entry value pair should be set
+Key=HKCU\Software\ExampleKey
+
+; The entry name for which the value should be set
+Entry=ExampleEntry
+
+; The value to be set
+Value=1
+
+; The value kind with the value should be set
+Kind=DWord
+
+; True to delete the key when the app is closed; otherwise,
+; Entry to delete only the entry when the app is closed; or,
+; False to do nothing when the app is closed; Please note
+; that False is the default value, even if Temp is undefined.
+Temp=False
+```
+
+**Example (REG file format):**
+
+```ini
+[HKEY_CURRENT_USER\Software\ExampleKey]
+"ExampleEntry"=dword:00000001
+```
+
+***
+
+### IgnoredProcesses
+
+Processes that are ignored by the Wait for Exit routines.
+
+**Usage:**
+
+* `ProccessName` to ignore; multiple names are separated by commas
+
+***
+
+### RegKeys
+
+The registry keys to be redirected to `%CurDir%\Data\settings.reg`.
+
+**Variables:**
+
+* `RegKeys` is used for 32-bit and 64-bit
+* `RegKeys32` is used for 32-bit
+* `RegKeys64` is used for 64-bit
+
+**Usage:**
+```php
+HKCU\Software\ExampleKey
+HKLM\SOFTWARE\ExampleKey
+```
+
+***
+
+### RmDirs
+
+The directories to be removed when the portable application is closed.
+
+**Variables:**
+
+* `RmDirs` is used for 32-bit and 64-bit
+* `RmDirs32` is used for 32-bit
+* `RmDirs64` is used for 64-bit
+
+**Usage:**
+```php
+%AppData%\ExampleDir
+%TEMP%\ExampleDir
+```
+
+Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
+
+***
+
+### RmReg
+
+The registry settings to be removed when the portable application is closed.
+
+**Variables:**
+
+* `RmReg` is used for 32-bit and 64-bit
+* `RmReg32` is used for 32-bit
+* `RmReg64` is used for 64-bit
+
+**Usage:**
+```ini
+[-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\MediaResources\icm\ExampleKey]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32]
+"ExampleEntry"=-
+```
+
+***
+
+### RmRegKeys
+
+The registry keys to be removed when the portable application is closed.
+
+**Variables:**
+
+* `RmRegKeys` is used for 32-bit and 64-bit
+* `RmRegKeys32` is used for 32-bit
+* `RmRegKeys64` is used for 64-bit
+
+**Usage:**
+```php
+HKCU\Software\ExampleKey
+HKLM\SOFTWARE\ExampleKey
+```
+
+
+***
+
+### SettingsDir
+
+The settings directory name of the portable application.
+
+**Usage:**
+
+```php
+%CurDir%\Data
+```
+
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the settings directory name.
+
+***
+
+### UpdaterPath
+
+The full path to the updater executable.
+
+**Variables:**
+
+* `UpdaterPath` is used for 32-bit
+* `UpdaterPath64` is used for 64-bit
+
+**Usage:**
+
+```php
+%CurDir%\App\NameUpdater.exe
+```
+
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-recommended-for-all-path-settings) **`%CurDir%`** to define the updater path.
