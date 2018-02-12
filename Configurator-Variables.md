@@ -251,7 +251,7 @@ The files to be redirected to `%CurDir%\Data\Environment`.
 
 It's recommended to use `FileMap` for caches, profiles, and program settings.
 
-It's not necessary to redirect files that are in a redirected directory by [DirMap](#dirmap) or [DirMapApp](#dirmapapp).
+It's not recommended to redirect files that are already redirected by [DirMap](#dirmap) or [DirMapApp](#dirmapapp).
 
 **Variables:**
 
