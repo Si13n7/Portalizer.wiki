@@ -1,3 +1,8 @@
+### Quick Description:
+There are many different variables that can be used in **_[[Configurator]].exe_**.
+
+***
+
 ### Variables:
 
 * [AppDir](#appdir)
@@ -38,7 +43,7 @@ The directory name of the portable application.
 %CurDir%\App\Name
 ```
 
-It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-not-always-available) **`%CurDir%`** to define the application directory name.
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables) **`%CurDir%`** to define the application directory name.
 
 ***
 
@@ -57,7 +62,7 @@ The full path to the portable application executable.
 %CurDir%\App\Name\file.exe
 ```
 
-It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-not-always-available) **`%CurDir%`** to define the application path.
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables) **`%CurDir%`** to define the application path.
 
 ***
 
@@ -77,7 +82,7 @@ Determines how to wait for running processes. The launcher waits for all running
 
 The default launcher settings.
 
-**Example:**
+**Usage:**
 
 ```ini
 ; INI file format:
@@ -123,7 +128,7 @@ The default registry settings of the portable application.
 
 Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
 
-**Example (INI file format):**
+**Usage (INI file format):**
 
 ```ini
 ; INI file format:
@@ -140,7 +145,9 @@ Entry=ExampleEntry1
 ; The value to be set
 Value=1
 
-; The value kind with the value should be set
+; The value kind with the value should be set; available
+; options: Binary, DWord, ExpandString, MultiString, QWord,
+; String, Unknown, None
 Kind=DWord
 
 ; True to delete the key when the app is closed; otherwise,
@@ -157,13 +164,15 @@ Value=%CurDir%\Data\ExampleDir
 Kind=String
 ```
 
-**Example (REG file format):**
+**Usage (REG file format):**
 
 ```ini
 [HKEY_CURRENT_USER\Software\ExampleKey]
 "ExampleEntry1"=dword:00000001
 "ExampleEntry2"="%CurDir:2%\\Data\\ExampleDir"
 ```
+
+Please note that [special environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#special-environment-variables) are required for the REG file format to get the same result.
 
 ***
 
@@ -403,7 +412,7 @@ The settings directory name of the portable application.
 %CurDir%\Data
 ```
 
-It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables-not-always-available) **`%CurDir%`** to define the settings directory name.
+It's recommended to use the [internal environment variable](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#internal-environment-variables) **`%CurDir%`** to define the settings directory name.
 
 ***
 
