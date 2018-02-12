@@ -247,7 +247,7 @@ All specified variables can be loaded from an external file located under `%CurD
 
 ### FileMap
 
-The files to be redirected to `%CurDir%\App\_Environment`.
+The files to be redirected to `%CurDir%\Data\Environment`.
 
 It's recommended to use `FileMap` for caches, profiles, and program settings.
 
