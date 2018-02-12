@@ -1,9 +1,9 @@
 ## Quick Description:
-There are many different environment variables that can be used in **_Configurator.exe_**.
+There are many different environment variables that can be used in **_[[Configurator]].exe_**.
 
 ***
 
-#### Global Environment Variables _([[recommended for all path settings]])_:
+### Global Environment Variables:
 
 | Variable  | Default Path |
 | :--- | :--- |
@@ -22,14 +22,14 @@ There are many different environment variables that can be used in **_Configurat
 | `%Public%` | C:\Users\Public |
 | `%SystemDrive%` | C: |
 | `%SystemRoot%` | C:\Windows |
-| `%TEMP%` | C:\Users\USERNAME\AppData\Local\Temp |
-| `%TMP%` | C:\Users\USERNAME\AppData\Local\Temp |
+| `%Temp%` | C:\Users\USERNAME\AppData\Local\Temp |
+| `%Tmp%` | C:\Users\USERNAME\AppData\Local\Temp |
 | `%UserProfile%` | C:\Users\USERNAME |
 | `%WinDir%` | C:\Windows |
 
 ***
 
-#### Internal Environment Variables _([[not always available]])_:
+### Internal Environment Variables:
 
 | Variable  | Default Path |
 | :--- | :--- |
@@ -76,3 +76,23 @@ There are many different environment variables that can be used in **_Configurat
 | `%SystemX86%` | C:\Windows\SysWOW64 |
 | `%Templates%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Templates |
 | `%Windows%` | C:\Windows |
+
+***
+
+### Special Environment Variables:
+
+Sometimes it can be useful to change the path format.
+
+It's possible to change the used directory separator, and the number of separators between the path levels.
+
+**Usage:**
+
+`%VariableName:KeyNumber%`
+
+**Examples:**
+
+| Variable  | Output |
+| :--- | :--- |
+| `%Temp:2%` | C:\\\Users\\\USERNAME\\\AppData\\\Local\\\Temp |
+| `%Temp:Alt%` | C:/Users/USERNAME/AppData/Local/Temp |
+| `%Temp:Alt2%` | C://Users//USERNAME//AppData//Local//Temp |
