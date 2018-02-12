@@ -146,8 +146,8 @@ Entry=ExampleEntry1
 ; The value to be set
 Value=1
 
-; The value kind with the value should be set; available
-; options: Binary, DWord, ExpandString, MultiString, QWord,
+; The value kind with the value should be set.
+; Options: Binary, DWord, ExpandString, MultiString, QWord,
 ; String, Unknown, None
 Kind=DWord
 
