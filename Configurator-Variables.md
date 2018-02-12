@@ -119,7 +119,7 @@ FileTypes=ini,txt
 
 ### DefReg
 
-The default registry settings of the portable application.
+The default registry settings for the portable application.
 
 **Variables:**
 
