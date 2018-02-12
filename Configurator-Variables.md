@@ -121,37 +121,48 @@ The default registry settings of the portable application.
 * `DefReg32 ` is used for 32-bit
 * `DefReg64` is used for 64-bit
 
-**Available Format Variables:**
+Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
 
-| Var. | Value|
-|-----:|:--------------------------------------------|
-|  {0} | `%CurDir%\App\Name` |
-|  {1} | `%CurDir%\App\Name\file.exe` |
-|  {2} | `%CurDir%\Data` |
-|  {3} | `%CurDir%\\App\\Name` |
-|  {4} | `%CurDir%\\App\\Name\\file.exe` |
-|  {5} | `%CurDir%\\Data` |
-|  {6} | `%CurDir%/App/Name` |
-|  {7} | `%CurDir%/App/Name/file.exe` |
-|  {8} | `%CurDir%/Data` |
-|  {9} | `%CurDir%//App//Name` |
-|  {10} | `%CurDir%//App//Name//file.exe` |
-|  {11} | `%CurDir%//Data` |
+**Example (INI file format):**
 
-_(`%CurDir%` represents the current directory name)_
+```ini
+; INI file format:
+; https://en.wikipedia.org/wiki/INI_file
+; Each INI entry requires a unique section name
+[Example001]
 
-Please note that [global environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#global-environment-variables-recommended-for-all-path-settings) are supported.
+; The key path in which the entry value pair should be set
+Key=HKCU\Software\ExampleKey
 
-**Example:**
+; The entry name for which the value should be set
+Entry=ExampleEntry1
+
+; The value to be set
+Value=1
+
+; The value kind with the value should be set
+Kind=DWord
+
+; True to delete the key when the app is closed; otherwise,
+; Entry to delete only the entry when the app is closed; or,
+; False to do nothing when the app is closed; Please note
+; that False is the default value, even if Temp is undefined.
+Temp=False
+
+; Second INI entry example
+[Example002]
+Key=HKCU\Software\ExampleKey
+Entry=ExampleEntry2
+Value=%CurDir%\Data\ExampleDir
+Kind=String
+```
+
+**Example (REG file format):**
 
 ```ini
 [HKEY_CURRENT_USER\Software\ExampleKey]
-"Var1"=dword:00000000
-"Var2"=dword:00000001
-"Var3"=dword:00000002
-"Var4"="Hello World!"
-"Var5"="{2}\\Output"
-"Var6"="{7}"
+"ExampleEntry1"=dword:00000001
+"ExampleEntry2"="%CurDir:2%\\Data\\ExampleDir"
 ```
 
 ***
@@ -289,41 +300,7 @@ The registry settings to enforce for the portable application.
 * `ForceReg32` is used for 32-bit
 * `ForceReg64` is used for 64-bit
 
-Please note that [global environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables#global-environment-variables-recommended-for-all-path-settings), and all format variables listed for [DefReg](#defreg) are supported.
-
-**Example (INI file format):**
-
-```ini
-; INI file format:
-; https://en.wikipedia.org/wiki/INI_file
-; Each INI entry requires a unique section name
-[Example001]
-
-; The key path in which the entry value pair should be set
-Key=HKCU\Software\ExampleKey
-
-; The entry name for which the value should be set
-Entry=ExampleEntry
-
-; The value to be set
-Value=1
-
-; The value kind with the value should be set
-Kind=DWord
-
-; True to delete the key when the app is closed; otherwise,
-; Entry to delete only the entry when the app is closed; or,
-; False to do nothing when the app is closed; Please note
-; that False is the default value, even if Temp is undefined.
-Temp=False
-```
-
-**Example (REG file format):**
-
-```ini
-[HKEY_CURRENT_USER\Software\ExampleKey]
-"ExampleEntry"=dword:00000001
-```
+Please note that the format rules for `ForceReg` are the same as for [DefReg](#defreg).
 
 ***
 
@@ -392,6 +369,8 @@ The registry settings to be removed when the portable application is closed.
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Drivers32]
 "ExampleEntry"=-
 ```
+
+Please note that the format rules for `RmReg` are the same as for [DefReg](#defreg).
 
 ***
 
