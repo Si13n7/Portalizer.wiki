@@ -89,7 +89,8 @@ The default launcher settings.
 ; https://en.wikipedia.org/wiki/INI_file
 [Settings]
 
-; True to hide TeamSpeak on the Windows taskbar; otherwise, False.
+; True to hide the portable application on the Windows taskbar;
+; otherwise, False.
 HideInTaskBar=False
 
 ; Set start arguments that are used when the portable application
@@ -97,9 +98,9 @@ HideInTaskBar=False
 ; allow command-line arguments.
 StartArguments={0}
 
-; Sets the window state of TeamSpeak. Options: ShowMinimized,
-; Minimize, ShowMaximized, Maximize, ShowNoActivate, ShowNormal,
-; and more, see: https://git.io/vNpAw#L1040
+; Sets the window state of portable application.
+; Options: ShowMinimized, Minimize, ShowMaximized, Maximize,
+; ShowNoActivate, ShowNormal
 WindowState=ShowNormal
 
 ; The window title is used to improve the usage of HideInTaskBar
