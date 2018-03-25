@@ -89,6 +89,11 @@ The default launcher settings.
 ; https://en.wikipedia.org/wiki/INI_file
 [Settings]
 
+; True to force the portable application to start as non-elevated
+; user; otherwise, False. This option is ignored if the launcher
+; is started without higher privileges.
+ForceNonAdmin=False
+
 ; True to hide the portable application on the Windows taskbar;
 ; otherwise, False.
 HideInTaskBar=False
