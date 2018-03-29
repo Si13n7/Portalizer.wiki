@@ -58,8 +58,8 @@ There are many different environment variables that can be used in **_[[Configur
 | `%InternetCache%` | C:\Users\USERNAME\AppData\Local\Microsoft\Windows\INetCache |
 | `%LocalApplicationData%` | C:\Users\USERNAME\AppData\Local |
 | `%MyDocuments%` | C:\Users\USERNAME\Documents |
-| `%MyMusic%` | C:\Users\USERNAME\Musik |
-| `%MyPictures%` | C:\Users\USERNAME\Bilder |
+| `%MyMusic%` | C:\Users\USERNAME\Music |
+| `%MyPictures%` | C:\Users\USERNAME\Pictures |
 | `%MyVideos%` | C:\Users\USERNAME\Videos |
 | `%NetworkShortcuts%` | C:\Users\USERNAME\AppData\Roaming\Microsoft\Windows\Network Shortcuts |
 | `%Personal%` | C:\Users\USERNAME\Documents |
