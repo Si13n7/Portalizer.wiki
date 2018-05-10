@@ -7,6 +7,7 @@ There are many different variables that can be used in **_[[Configurator]].exe_*
 
 * [AppDir](#appdir)
 * [AppPath](#apppath)
+* [AppWaitDirs](#appwaitdirs)
 * [AppWaitFull](#appwaitfull)
 * [DefIni](#defini)
 * [DefReg](#defreg)
@@ -67,15 +68,34 @@ It's recommended to use the [internal environment variable](https://github.com/S
 
 ***
 
+### AppWaitDirs
+
+An extended list of directories that can be used to search for running processes for the Wait for Exit routines.
+
+**Usage:**
+```php
+%AppData%\ExampleDir
+%LocalAppData%\ExampleDir
+%ProgramData%\ExampleDir
+```
+
+Please note that this option is ignored if [AppWaitFull](#appwaitfull) is `Null`.
+
+For more information see: [AppWaitFull](#appwaitfull).
+
+***
+
 ### AppWaitFull
 
-Determines how to wait for running processes. The launcher waits for all running processes through the portable applications before starting the cleanup routines. To detect the associated processes, some checks are required where the launcher searches for all executables in related directories and compares all files with the list of running processes. The `AppWaitFull` variable determines how to search for executables and how processes are compared.
+Determines how to wait for running processes. The launcher waits for all running processes through the portable applications before starting the cleanup routines. To detect the associated processes, some checks are required where the launcher searches for all executables in related directories and compares all files with the list of running processes.
+
+The `AppWaitFull` variable determines how to search for executables, and how processes are compared.
 
 **Usage:**
 
 * `Extended` to search in all related directories for executables to compare full file paths
-* `True` to search in [AppDir](#appdir--appdir64) and [DataDir](#datadir) for executables to compare full file paths
-* `False` to search in [AppDir](#appdir--appdir64) and [DataDir](#datadir) for executables to compare only filenames **_(Default)_**
+* `True` to search in [AppDir](#appdir--appdir64), [SettingsDir](#settingsdir), and in all directories of [AppWaitDirs](#appwaitdirs) for executables to compare full file paths
+* `False` to search in [AppDir](#appdir--appdir64), [SettingsDir](#settingsdir), and in all directories of [AppWaitDirs](#appwaitdirs) for executables to compare only filenames **_(Default)_**
 * `Null` to wait only for the [AppPath](#apppath) processes and compare only the filename
 
 ***
@@ -345,6 +365,8 @@ Processes that are ignored by the Wait for Exit routines.
 **Usage:**
 
 * `ProccessName` to ignore; multiple names are separated by commas
+
+For more information see: [AppWaitFull](#appwaitfull).
 
 ***
 
