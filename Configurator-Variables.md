@@ -13,6 +13,7 @@ There are many different variables that can be used in **_[[Configurator]].exe_*
 * [DefSettingsDir](#defsettingsdir)
 * [DirMap](#dirmap)
 * [DirMapApp](#dirmapapp)
+* [ElevateFirst](#elevatefirst)
 * [ExternAttributes](#externattributes)
 * [FileMap](#filemap)
 * [FileMapSimple](#filemapsimple)
@@ -68,13 +69,14 @@ It's recommended to use the [internal environment variable](https://github.com/S
 
 ### AppWaitFull
 
-Determines how to wait for running processes. The launcher waits for all running processes through the portable applications before starting the cleanup routines. To detect the associated processes, some checks are required where the launcher searches for all executables in the [AppDir](#appdir--appdir64) directory and compares all files with the list of running processes. The `AppWaitFull` variable determines how executables and processes are compared.
+Determines how to wait for running processes. The launcher waits for all running processes through the portable applications before starting the cleanup routines. To detect the associated processes, some checks are required where the launcher searches for all executables in related directories and compares all files with the list of running processes. The `AppWaitFull` variable determines how to search for executables and how processes are compared.
 
 **Usage:**
 
-* `True` to compare full file paths
-* `False` to compare only filenames **_(Default)_**
-* `Null` to wait only for the first started application
+* `Extended` to search in all related directories for executables to compare full file paths
+* `True` to search in [AppDir](#appdir--appdir64) and [DataDir](#datadir) for executables to compare full file paths
+* `False` to search in [AppDir](#appdir--appdir64) and [DataDir](#datadir) for executables to compare only filenames **_(Default)_**
+* `Null` to wait only for the [AppPath](#apppath) processes and compare only the filename
 
 ***
 
@@ -88,6 +90,10 @@ The default launcher settings.
 ; INI file format:
 ; https://en.wikipedia.org/wiki/INI_file
 [Settings]
+
+; True to force the portable application to start as elevated
+; user; otherwise, False.
+ForceAdmin=False
 
 ; True to force the portable application to start as non-elevated
 ; user; otherwise, False. This option is ignored if the launcher
@@ -234,6 +240,19 @@ It's recommended to use `DirMapApp` for driver, services, and something like tha
 ```
 
 Please note that all [environment variables](https://github.com/Si13n7/Portalizer/wiki/Environment-Variables) are supported.
+
+***
+
+### ElevateFirst
+
+This option determines that only the first process of the launcher is started with administrator privileges.
+
+**Usage:**
+
+* `True` to start the first process  with administrator privileges
+* `False` to start the first process with default settings **_(Default)_**
+
+Please note that this option is ignored if the `requestedExecutionLevel` variable in the `app.manifest` file already enforces higher privileges.
 
 ***
 
