@@ -125,8 +125,9 @@ ForceNonAdmin=False
 HideInTaskBar=False
 
 ; Set start arguments that are used when the portable application
-; creates a new instance. Please note that "{0}" is required to
-; allow command-line arguments.
+; creates a new instance. Please note that "{0}" stands for user
+; specified command line arguments and "{0}" is needed if you want
+; to allow them in general.
 StartArguments={0}
 
 ; Sets the window state of portable application.
