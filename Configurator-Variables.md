@@ -130,15 +130,15 @@ HideInTaskBar=False
 StartArguments={0}
 
 ; Sets the window state of portable application.
-; Options: ShowMinimized, Minimize, ShowMaximized, Maximize,
-; ShowNoActivate, ShowNormal
+; Options: ShowMinimized, ShowMaximized, ShowNormal
+; For more information see: https://git.io/fjUQu
 WindowState=ShowNormal
 
 ; The window title is used to improve the usage of HideInTaskBar
 ; and WindowState.
 WindowTitle=Notepad
 
-; This parameter is used for the Portable Apps Suite.
+; This parameter is used for the Port-Able Apps Suite.
 [Associations]
 FileTypes=ini,txt
 
