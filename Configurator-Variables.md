@@ -134,7 +134,7 @@ StartArguments={0}
 ; For more information see: https://git.io/fjUQu
 WindowState=ShowNormal
 
-; The window title is used to improve the usage of HideInTaskBar
+; The window title is used to precise the usage of HideInTaskBar
 ; and WindowState.
 WindowTitle=Notepad
 
